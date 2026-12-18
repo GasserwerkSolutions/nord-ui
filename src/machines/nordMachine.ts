@@ -1,4 +1,4 @@
-import { setup, assign, assertEvent } from 'xstate';
+import { setup, assign, assertEvent, type SnapshotFrom } from 'xstate';
 
 export type Art = 'tiefe' | 'seite' | 'beides';
 
@@ -74,7 +74,7 @@ export const nordMachine = setup({
       depth: 0.58,
       hub: 0.7,
       wellen: 0.5,
-      art: 'tiefe' as Art,
+      art: 'tiefe' as const,
       ohne: false,
       inspect: false,
       mobile: false,
@@ -88,10 +88,10 @@ export const nordMachine = setup({
 }).createMachine({
   id: 'nord',
   context: ({ input }) => ({
-    depth: input?.depth ?? 0.58,
-    hub: input?.hub ?? 0.7,
-    wellen: input?.wellen ?? 0.5,
-    art: input?.art ?? 'tiefe',
+    depth: input.depth ?? 0.58,
+    hub: input.hub ?? 0.7,
+    wellen: input.wellen ?? 0.5,
+    art: input.art ?? 'tiefe',
     ohne: false,
     inspect: false,
     mobile: false,
@@ -114,3 +114,6 @@ export const nordMachine = setup({
     RESET: { actions: 'reset' }
   }
 });
+
+export type NordSnapshot = SnapshotFrom<typeof nordMachine>;
+export type NordSend = (event: NordEvent) => void;

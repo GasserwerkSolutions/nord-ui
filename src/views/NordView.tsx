@@ -22,7 +22,13 @@ export function NordView() {
         <label>Tiefe <input type="range" min="0" max="1" step="0.01" value={ctx.depth} onChange={e => send({ type: 'DEPTH', value: +e.target.value })} /></label>
         <label>Hub <input type="range" min="0" max="3" step="0.1" value={ctx.hub} onChange={e => send({ type: 'HUB', value: +e.target.value })} /></label>
         <label>Wellen <input type="range" min="0" max="1" step="0.01" value={ctx.wellen} onChange={e => send({ type: 'WELLEN', value: +e.target.value })} /></label>
-        <select value={ctx.art} onChange={e => send({ type: 'ART', value: e.target.value as any })}>
+        <select
+          value={ctx.art}
+          onChange={e => {
+            const value = e.target.value as 'tiefe' | 'seite' | 'beides';
+            send({ type: 'ART', value });
+          }}
+        >
           <option value="tiefe">Tiefe</option>
           <option value="seite">Seite</option>
           <option value="beides">Beides</option>
