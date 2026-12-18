@@ -1,4 +1,4 @@
-import { setup, assign, assertEvent, createActor } from 'xstate';
+import { setup, assign, assertEvent } from 'xstate';
 
 export type Art = 'tiefe' | 'seite' | 'beides';
 
