@@ -4,7 +4,7 @@ import { nordMachine } from '../machines/nordMachine';
 import { project, exampleLayers } from '../machines/project';
 
 export function NordView() {
-  const [snapshot, send] = useMachine(nordMachine, {});
+  const [snapshot, send] = useMachine(nordMachine, { input: {} });
   const ctx = snapshot.context;
 
   const [, setTick] = useState(0);
